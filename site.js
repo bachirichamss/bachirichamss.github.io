@@ -232,6 +232,19 @@ const V_THERM = `<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200"
 <g fill="#1f4f8f"><circle cx="128" cy="40" r="2.6"/><circle cx="150" cy="40" r="2.6"/><circle cx="172" cy="40" r="2.6"/><circle cx="128" cy="66" r="2.6"/><circle cx="150" cy="66" r="2.6"/><circle cx="172" cy="66" r="2.6"/><circle cx="128" cy="92" r="2.6"/><circle cx="150" cy="92" r="2.6"/><circle cx="172" cy="92" r="2.6"/></g>
 <path d="M84 66h16" stroke="#c8372d" stroke-width="2"/><path d="M100 61.5l6 4.5l-6 4.5z" fill="#c8372d"/></svg>`;
 
+const V_PELT = `<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#fff"/>
+<rect x="24" y="22" width="152" height="12" fill="#f0eee7" stroke="#c3c9d1"/>
+<rect x="42" y="34" width="116" height="8" fill="#e8dcc6" stroke="#bfa06a"/>
+<rect x="56" y="42" width="34" height="58" fill="#e8f0fa" stroke="#2c72c7" stroke-width="1.8"/>
+<rect x="110" y="42" width="34" height="58" fill="#fdecea" stroke="#c8372d" stroke-width="1.8"/>
+<text x="73" y="80" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="26" fill="#2c72c7" text-anchor="middle">n</text>
+<text x="127" y="80" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="26" fill="#c8372d" text-anchor="middle">p</text>
+<rect x="42" y="100" width="54" height="8" fill="#e8dcc6" stroke="#bfa06a"/>
+<rect x="104" y="100" width="54" height="8" fill="#e8dcc6" stroke="#bfa06a"/>
+<rect x="24" y="108" width="152" height="12" fill="#f0eee7" stroke="#c3c9d1"/>
+<g fill="#2c72c7"><path d="M63 4h6v9h-6z"/><path d="M60 12h12l-6 8z"/><path d="M131 4h6v9h-6z"/><path d="M128 12h12l-6 8z"/></g>
+<g fill="#c8372d"><path d="M63 122h6v9h-6z"/><path d="M60 130h12l-6 8z"/><path d="M131 122h6v9h-6z"/><path d="M128 130h12l-6 8z"/></g></svg>`;
+
 const V_INTERETS = `<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#fff"/>
 <g fill="none" stroke="#c3c9d1" stroke-width="1">
 <path d="M10 40q45 0 90 26t90 26"/><path d="M10 60q45 0 90 26t90 26"/><path d="M10 20q45 0 90 26t90 26"/>
@@ -274,6 +287,11 @@ const ARTICLES = [
     date: "2026-10-22", duree: "5 min",
     resume: "Deux hypothèses opposées portent sur le même objet : une masse placée en superposition de deux positions. Pour Diósi et Penrose, sa propre gravitation détruit la superposition. Pour Bose, Marletto et Vedral, la gravitation peut au contraire intriquer deux masses, ce qui prouverait qu'elle est quantique. Ce projet consiste à refaire les deux calculs et à tracer où chacun l'emporte.",
     vignette: V_PROJET },
+  { titre: "Comment un courant électrique peut-il refroidir ?",
+    url: "effet-peltier.html", rubrique: "simulations",
+    date: "2026-11-26", duree: "11 min",
+    resume: "Un courant ne transporte pas seulement de la charge, il transporte aussi de la chaleur, et la quantité emportée par unité de charge dépend du matériau. À la frontière entre deux matériaux, cette quantité change, et la différence est prise ou rendue au réseau cristallin : une face refroidit, l'autre chauffe. Trois simulations suivent le mécanisme, du diagramme des bandes jusqu'au bilan d'un module du commerce.",
+    vignette: V_PELT },
   { titre: "Qu'est-ce que la longueur d'onde thermique ?",
     url: "longueur-onde-thermique.html", rubrique: "simulations",
     date: "2026-11-20", duree: "14 min",

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfbf9">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%231f4f8f'/><ellipse cx='16' cy='16' rx='10' ry='5.5' fill='none' stroke='white' stroke-width='1.8'/><circle cx='16' cy='16' r='2.6' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=a939f82b">
+<link rel="canonical" href="https://bachirichamss.github.io/effet-peltier.html">
+<title>Comment un courant électrique peut-il refroidir ? · Chamss Bachiri</title>
+<meta name="description" content="Un courant transporte une chaleur par unité de charge qui dépend du matériau. À la jonction entre deux matériaux, cette quantité change, et la différence refroidit d'un côté et chauffe de l'autre. Trois simulations : le diagramme des bandes, la paire n et p, et le bilan de la face froide.">
+<meta property="og:title" content="Comment un courant électrique peut-il refroidir ?">
+<meta property="og:type" content="article">
+<style>
+.scene svg text{font-family:"IBM Plex Sans",Arial,sans-serif}
+@media (min-width:980px){ .scene.wide{margin-left:-110px;margin-right:-110px} }
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #cdd2d9;border-radius:3px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.seg button + button{border-left:1px solid #cdd2d9}
+.live{font-family:"IBM Plex Sans",Arial,sans-serif;font-size:1rem;line-height:1.55;color:#1b1f24;
+  background:#fff;border:1px solid #e2e0da;border-left:3px solid #1f4f8f;border-radius:3px;
+  padding:.8rem 1rem;margin:0 0 1.2rem;min-height:4.2em}
+.live sup,.tb sup{font-size:.7em}
+.tablewrap{overflow-x:auto;margin:1.4rem 0 1.2rem}
+.tb{width:100%;border-collapse:collapse;font-family:"IBM Plex Sans",Arial,sans-serif;font-size:.88rem}
+.tb th{text-align:left;font-weight:600;color:#1b1f24;border-bottom:2px solid #1b1f24;padding:.5rem .7rem .5rem 0}
+.tb td{border-bottom:1px solid #e2e0da;padding:.6rem .7rem .6rem 0;vertical-align:top;color:#2b3139}
+.tb td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx{font-family:"Newsreader",Georgia,serif;font-size:1.42rem;line-height:1.5;text-align:center;color:#1b1f24;margin:1.6rem 0 .5rem}
+.fx i{font-style:italic}.fx sub{font-size:.62em;vertical-align:-.3em}.fx sup{font-size:.62em}
+.sym{font-family:"IBM Plex Sans",Arial,sans-serif;font-size:.94rem;color:#2b3139;list-style:none;padding:0;margin:.4rem auto 1.6rem;max-width:620px}
+.sym li{padding:.4rem 0;border-bottom:1px solid #eceae4}
+.sym b{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;font-size:1.14rem;color:#1f4f8f;margin-right:.55rem}
+.sym b sub{font-style:normal}
+</style>
+</head>
+
+<body data-rubrique="simulations">
+
+<div class="progress" id="prog"></div>
+<header class="site-header" id="site-header"><div class="shell"><a class="brand" href="index.html"><span class="brand-name">Chamss Bachiri</span></a></div></header>
+
+<main class="post">
+  <div class="shell">
+
+    <div class="post-head">
+      <p class="kicker"><a href="rubrique.html?c=simulations">Simulations et démonstrations</a></p>
+      <h1>Comment un courant électrique peut-il refroidir ?</h1>
+      <p class="dek">Un courant ne transporte pas seulement de la charge, il transporte aussi de la chaleur. À la frontière entre deux matériaux, la quantité de chaleur emportée par unité de charge change, et la différence est prise ou rendue au réseau cristallin. C'est l'effet Peltier, et les semi-conducteurs le rendent cent fois plus efficace que les métaux.</p>
+      <div class="meta"><span>26 novembre 2026</span><span>11 min</span></div>
+    </div>
+
+    <section class="step">
+      <span class="no-num">1</span>
+      <h2>Un courant transporte de la chaleur</h2>
+      <p>Dans un conducteur parcouru par un courant, les porteurs de charge ne transportent pas que de la charge. Chacun se déplace avec une certaine énergie, et cette énergie part avec lui. Un courant est donc toujours accompagné d'un flux de chaleur.</p>
+      <p>La grandeur qui compte est la chaleur emportée par unité de charge. Elle s'appelle le coefficient Peltier du matériau.</p>
+      <p class="fx">Φ = Π <i>I</i></p>
+      <ul class="sym">
+        <li><b>Φ</b> le flux de chaleur transporté par le courant, en watts</li>
+        <li><b>Π</b> le coefficient Peltier, en volts, soit des joules par coulomb</li>
+        <li><b>I</b> le courant, en ampères</li>
+      </ul>
+      <p>Le coefficient Peltier dit combien de joules de chaleur accompagnent chaque coulomb qui traverse le matériau. Il est relié à une autre grandeur, le coefficient Seebeck, qui mesure la tension apparaissant aux bornes d'un matériau soumis à une différence de température. Kelvin a établi en 1854 que les deux décrivent le même transport, vu de deux façons.</p>
+      <p class="fx">Π = <i>S</i> <i>T</i></p>
+      <p>Le coefficient Seebeck <i>S</i> s'exprime en volts par kelvin et <i>T</i> est la température absolue. La relation est commode parce que <i>S</i> se mesure facilement : on chauffe un bout, on refroidit l'autre, on lit la tension. Pour un bon matériau thermoélectrique, <i>S</i> vaut environ 200 microvolts par kelvin, donc à température ambiante Π vaut 0,06 volt. Chaque coulomb qui passe emporte six centièmes de joule.</p>
+    </section>
+
+    <section class="step">
+      <span class="no-num">2</span>
+      <h2>Pourquoi une jonction refroidit</h2>
+      <p>Le coefficient Peltier dépend du matériau. Quand un courant traverse la frontière entre deux matériaux, la charge se conserve, mais la chaleur emportée par unité de charge change d'un côté à l'autre. La différence doit être prise ou rendue au réseau cristallin, sur place.</p>
+      <p class="fx">Φ<sub>jonction</sub> = ( Π<sub>A</sub> − Π<sub>B</sub> ) <i>I</i> = ( <i>S</i><sub>A</sub> − <i>S</i><sub>B</sub> ) <i>T</i> <i>I</i></p>
+      <p>Si le courant arrive dans un matériau qui emporte plus de chaleur par charge qu'il n'en apportait, le supplément est prélevé sur les vibrations du réseau et la jonction se refroidit. À l'autre extrémité, le même courant repasse dans le premier matériau et rend ce supplément, et cette jonction chauffe. C'est l'effet découvert par Jean Peltier en 1834.</p>
+      <p>Le mécanisme se voit bien dans le cas d'un contact entre un métal et un semi-conducteur de type n. Dans le métal, les électrons de conduction sont au niveau de Fermi. Dans le semi-conducteur, ils ne peuvent circuler que dans la bande de conduction, dont le bas se trouve quelques <i>k</i><sub>B</sub><i>T</i> au-dessus de ce niveau. Un électron qui entre doit donc gagner cette énergie, et il la prend aux vibrations du cristal.</p>
+      <p class="fx">ΔE = ( <i>E</i><sub>c</sub> − µ ) + 2 <i>k</i><sub>B</sub><i>T</i></p>
+      <ul class="sym">
+        <li><b>E<sub>c</sub></b> l'énergie du bas de la bande de conduction</li>
+        <li><b>µ</b> le niveau de Fermi, qui est l'énergie à laquelle l'électron entre et sort</li>
+        <li><b>2k<sub>B</sub>T</b> l'énergie cinétique moyenne qu'il emporte en plus, une fois dans la bande</li>
+      </ul>
+      <p>Cette énergie, divisée par la charge de l'électron, est exactement le coefficient Peltier du semi-conducteur. Le refroidissement mesure donc le coût du passage d'une bande à l'autre, prélevé sur le réseau à chaque électron qui entre.</p>
+      <p>Changez le sens du courant, et les deux faces échangent leurs rôles. C'est la signature de l'effet Peltier, et ce qui le distingue de l'échauffement par effet Joule, qui chauffe dans les deux sens.</p>
+      <div class="ctl"><div class="seg" id="senSeg"></div></div>
+      <div class="scene wide"><svg id="f1" aria-hidden="true"></svg></div>
+      <div class="ctl">
+        <span class="grp"><label for="dS">Écart <i>E</i><sub>c</sub> − µ</label><input type="range" id="dS" min="5" max="35" value="10" style="width:280px"></span>
+      </div>
+      <div class="live" id="f1L"></div>
+      <p class="figcap"><b>Figure 1.</b> Diagramme des énergies le long d'un barreau de semi-conducteur de type n contacté par deux électrodes métalliques. L'écart <i>E</i><sub>c</sub> − µ est fixé par le dopage : plus le matériau est dopé, plus le niveau de Fermi se rapproche de la bande, et plus l'écart est petit. La formule utilisée suppose ce niveau au moins deux <i>k</i><sub>B</sub><i>T</i> en dessous de la bande.</p>
+    </section>
+
+    <section class="step">
+      <span class="no-num">3</span>
+      <h2>Pourquoi des semi-conducteurs</h2>
+      <p>Diviser l'énergie précédente par <i>eT</i> donne le coefficient Seebeck du semi-conducteur, et cette expression dit tout de suite où est l'avantage.</p>
+      <p class="fx"><i>S</i> = ( <i>k</i><sub>B</sub> / <i>e</i> ) [ ( <i>E</i><sub>c</sub> − µ ) / <i>k</i><sub>B</sub><i>T</i> + 2 ]</p>
+      <p>Le facteur de tête, <i>k</i><sub>B</sub>/<i>e</i>, vaut 86 microvolts par kelvin et ne dépend de rien. Le crochet est un nombre sans dimension : c'est l'écart entre la bande et le niveau de Fermi, compté en unités d'énergie thermique. Dans un semi-conducteur il vaut typiquement 4 à 8, ce qui donne un coefficient Seebeck de 300 à 700 microvolts par kelvin.</p>
+      <p>Dans un métal, le même raisonnement donne presque zéro. Les électrons qui conduisent sont déjà au niveau de Fermi, puisque c'est là que se trouvent les états libres. Ils entrent et sortent à l'énergie même à laquelle ils circulent, sans marche à franchir. Le crochet tombe alors à l'ordre de <i>k</i><sub>B</sub><i>T</i>/<i>E</i><sub>F</sub>, soit quatre millièmes dans le cuivre, et le coefficient Seebeck avec lui : 1,8 microvolt par kelvin, cent fois moins qu'un semi-conducteur.</p>
+      <p>Un bon coefficient Seebeck ne suffit pourtant pas. Le courant doit passer sans dissiper, ce qui demande une grande conductivité électrique, et la chaleur pompée ne doit pas revenir par conduction, ce qui demande une petite conductivité thermique. Les trois exigences se résument dans un nombre sans dimension, le facteur de mérite.</p>
+      <p class="fx"><i>Z T</i> = <i>S</i>² σ <i>T</i> / κ</p>
+      <ul class="sym">
+        <li><b>σ</b> la conductivité électrique, en siemens par mètre</li>
+        <li><b>κ</b> la conductivité thermique, en watts par mètre et par kelvin</li>
+      </ul>
+      <p>Ces trois grandeurs ne se règlent pas séparément. Doper davantage augmente σ mais rapproche le niveau de Fermi de la bande, donc diminue <i>S</i>. Le meilleur compromis se situe vers 10<sup>19</sup> porteurs par centimètre cube, à la frontière entre semi-conducteur et métal, et c'est exactement là que sont dopés les matériaux du commerce.</p>
+      <div class="tablewrap">
+        <table class="tb">
+          <thead><tr><th>Matériau à 300 K</th><th><i>S</i> (µV/K)</th><th>σ (S/m)</th><th>κ (W/m·K)</th><th><i>ZT</i></th></tr></thead>
+          <tbody>
+            <tr><td>Cuivre</td><td class="n">+1,8</td><td class="n">6,0 × 10<sup>7</sup></td><td class="n">401</td><td class="n">0,00014</td></tr>
+            <tr><td>Constantan (Cu-Ni)</td><td class="n">−42</td><td class="n">2,0 × 10<sup>6</sup></td><td class="n">19,5</td><td class="n">0,055</td></tr>
+            <tr><td>Silicium peu dopé</td><td class="n">−700</td><td class="n">1,9 × 10<sup>2</sup></td><td class="n">148</td><td class="n">0,00019</td></tr>
+            <tr><td>Si-Ge 80/20, type n</td><td class="n">−140</td><td class="n">1,0 × 10<sup>5</sup></td><td class="n">4,5</td><td class="n">0,13</td></tr>
+            <tr><td>PbTe, type n</td><td class="n">−180</td><td class="n">0,9 × 10<sup>5</sup></td><td class="n">2,2</td><td class="n">0,40</td></tr>
+            <tr><td>CoSb<sub>3</sub> rempli, type n</td><td class="n">−180</td><td class="n">1,3 × 10<sup>5</sup></td><td class="n">3,0</td><td class="n">0,42</td></tr>
+            <tr><td>Bi<sub>2</sub>Te<sub>3</sub>, type n</td><td class="n">−220</td><td class="n">1,0 × 10<sup>5</sup></td><td class="n">1,5</td><td class="n">0,97</td></tr>
+            <tr><td>Bi<sub>2</sub>Te<sub>3</sub>-Sb, type p</td><td class="n">+230</td><td class="n">0,9 × 10<sup>5</sup></td><td class="n">1,4</td><td class="n">1,02</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Les deux premières lignes montrent l'échec des métaux, dont le coefficient Seebeck est trop petit et la conductivité thermique trop grande. La troisième montre qu'un grand coefficient Seebeck ne sert à rien tout seul : le silicium peu dopé bat le tellurure de bismuth d'un facteur trois sur <i>S</i> et perd cinq mille fois sur <i>ZT</i>, parce qu'il conduit mal le courant et très bien la chaleur. Le tellurure de bismuth, identifié dans les années 1950, reste le meilleur matériau connu à température ambiante.</p>
+    </section>
+
+    <section class="step">
+      <span class="no-num">4</span>
+      <h2>Pourquoi un barreau n et un barreau p</h2>
+      <p>Les modules du commerce alignent toujours des paires de barreaux, l'un de type n, l'autre de type p. La raison tient à un signe.</p>
+      <p>Dans un barreau n, la chaleur est emportée par les électrons, qui se déplacent dans le sens inverse du courant. Dans un barreau p, elle est emportée par les trous, qui se déplacent dans le sens du courant. Les coefficients Seebeck des deux types sont donc de signes opposés, comme le montre la colonne <i>S</i> du tableau précédent.</p>
+      <p>En branchant les deux barreaux en série électriquement, mais en les faisant travailler côte à côte entre les deux mêmes plaques, un seul courant fait descendre la chaleur dans les deux. Leurs contributions s'ajoutent au lieu de se compenser, et le coefficient utile de la paire est la différence des deux.</p>
+      <p class="fx"><i>S</i><sub>paire</sub> = <i>S</i><sub>p</sub> − <i>S</i><sub>n</sub> ≈ 450 µV/K</p>
+      <p>Électriquement les deux barreaux sont en série, ce qui additionne leurs résistances. Thermiquement ils sont en parallèle entre les deux plaques, ce qui additionne leurs conductances. Un module courant de quatre centimètres de côté en empile 127.</p>
+      <div class="ctl"><div class="seg" id="cSeg"></div></div>
+      <div class="scene wide"><svg id="f2" aria-hidden="true"></svg></div>
+      <div class="live" id="f2L"></div>
+      <p class="figcap"><b>Figure 2.</b> Une paire de barreaux entre deux plaques de céramique. Les flèches bleues suivent les électrons, les rouges les trous. Dans les deux barreaux, les porteurs descendent et emportent la chaleur vers le bas.</p>
+    </section>
+
+    <section class="step">
+      <span class="no-num">5</span>
+      <h2>Ce qui limite le refroidissement</h2>
+      <p>Le courant qui pompe la chaleur chauffe aussi les barreaux par effet Joule, et les barreaux conduisent la chaleur à l'envers, du chaud vers le froid. Le bilan de la face froide comporte donc trois termes.</p>
+      <p class="fx">Φ<sub>f</sub> = <i>S</i> <i>I</i> <i>T</i><sub>f</sub> − ½ <i>R</i> <i>I</i>² − <i>K</i> Δ<i>T</i></p>
+      <ul class="sym">
+        <li><b>S I T<sub>f</sub></b> la chaleur pompée, proportionnelle au courant</li>
+        <li><b>½ R I²</b> la moitié de la chaleur Joule, l'autre moitié partant vers la face chaude</li>
+        <li><b>K ΔT</b> la chaleur qui revient par conduction dans les barreaux</li>
+        <li><b>R, K</b> la résistance électrique et la conductance thermique de la paire</li>
+      </ul>
+      <p>Le premier terme est linéaire en courant, le deuxième quadratique. Il existe donc un courant au-delà duquel augmenter l'intensité réchauffe plus que ça ne refroidit. En annulant la dérivée du bilan, on le trouve directement.</p>
+      <p class="fx"><i>I</i><sub>opt</sub> = <i>S</i> <i>T</i><sub>f</sub> / <i>R</i></p>
+      <p>À ce courant, et quand la chaleur pompée est entièrement consommée par les deux pertes, l'écart de température cesse de croître. Cette limite ne dépend plus de la géométrie des barreaux, parce que le produit <i>RK</i> n'en dépend pas : allonger un barreau augmente sa résistance et diminue sa conductance dans la même proportion.</p>
+      <p class="fx">Δ<i>T</i><sub>max</sub> = ½ <i>Z</i> <i>T</i><sub>f</sub>²</p>
+      <p>Avec <i>ZT</i> = 1 et une face chaude à 300 K, cette formule donne 80 kelvins. Les modules réels atteignent 65 à 70 kelvins, l'écart venant des résistances de contact et de la chute de <i>Z</i> aux basses températures. Pour descendre plus bas, il faut empiler plusieurs étages, chacun évacuant la chaleur du précédent.</p>
+      <p>Déplacez le courant et l'écart de température imposé.</p>
+      <div class="scene wide"><svg id="f3" aria-hidden="true"></svg></div>
+      <div class="ctl">
+        <span class="grp"><label for="iS">Courant</label><input type="range" id="iS" min="0" max="100" value="45" style="width:260px"></span>
+        <span class="grp"><label for="dtS">Écart Δ<i>T</i></label><input type="range" id="dtS" min="0" max="85" value="20" style="width:200px"></span>
+      </div>
+      <div class="live" id="f3L"></div>
+      <p class="figcap"><b>Figure 3.</b> Bilan d'une paire de barreaux de tellurure de bismuth, longs de 1,6 mm et de section 1,4 mm de côté, avec la face chaude maintenue à 300 K. Les courbes pâles donnent le bilan aux autres écarts de température. Sous l'axe, la paire chauffe la face froide au lieu de la refroidir.</p>
+      <p>La figure montre un deuxième arbitrage. Le courant qui pompe le plus de chaleur n'est pas celui qui en pompe le plus par watt consommé : à 20 kelvins d'écart, la paire atteint son maximum de froid vers 7,7 ampères avec un coefficient de performance de 0,4, et son meilleur rendement vers 1,3 ampère avec un coefficient de 2,0, mais elle ne pompe alors que le cinquième de la chaleur.</p>
+      <p>Ce coefficient de 2,0 représente 14 pour cent de la limite de Carnot, qui vaut ici 14, là où un compresseur de réfrigérateur en atteint 40 à 50 pour cent. C'est pourquoi l'effet Peltier est réservé aux endroits où ni pièce mobile ni fluide ne sont possibles : capteurs d'images refroidis, diodes laser à stabiliser, petites enceintes de transport, et sondes spatiales, où le même matériau fonctionne en générateur.</p>
+      <p style="margin-top:1.6rem"><strong>À retenir :</strong> un courant transporte une chaleur Π = <i>S T</i> par unité de charge, et à la frontière entre deux matériaux cette quantité change, si bien que la différence est prise ou rendue au réseau. Les semi-conducteurs sont cent fois meilleurs que les métaux parce que leurs porteurs doivent franchir une marche de quelques <i>k</i><sub>B</sub><i>T</i> pour conduire, et que cette marche est précisément la chaleur transportée. Le refroidissement obtenu est limité par l'effet Joule et par la conduction de retour, ce qui plafonne l'écart à environ ½<i>ZT</i><sub>f</sub>, soit environ 70 kelvins avec les meilleurs matériaux connus.</p>
+    </section>
+
+    <nav class="suite" aria-label="Autres articles">
+      <h2>Les autres articles</h2>
+      <ul>
+      <li><a href="interets.html">Les questions qui m'occupent</a><span>Recherche</span></li>
+      <li><a href="carnet.html">Carnet de reproduction</a><span>Recherche</span></li>
+      <li><a href="projet-gravite.html">La gravité fait-elle s'effondrer les superpositions, ou les intrique-t-elle ?</a><span>Projet</span></li>
+      <li><a href="longueur-onde-thermique.html">Qu'est-ce que la longueur d'onde thermique ?</a><span>Simulation</span></li>
+      <li><a href="particules.html">Toutes les particules connues, et comment les classer</a><span>Simulation</span></li>
+      <li><a href="diamant-coeur.html">Comment un diamant mesure-t-il le champ magnétique du cœur ?</a><span>Simulation</span></li>
+      <li><a href="conversions-energie.html">Les conversions d'énergie, forme par forme</a><span>Simulation</span></li>
+      <li><a href="entropie-echiquier.html">Que compte l'entropie ?</a><span>Simulation</span></li>
+      <li><a href="nobel-medecine-2026.html">Comment la lumière commande-t-elle un neurone ?</a><span>Simulation</span></li>
+      <li><a href="nobel-2026.html">Nobel de physique 2026 : l'observatoire IceCube et les neutrinos de haute énergie</a><span>Simulation</span></li>
+      <li><a href="evasion.html">L'homme qui s'évada par principe</a><span>Récréation</span></li>
+      <li><a href="boltzmann.html">Qu'est-ce que la constante de Boltzmann ?</a><span>Simulation</span></li>
+      <li><a href="champs-quantiques.html">Qu'est-ce qu'une particule, pour la théorie quantique des champs ?</a><span>Simulation</span></li>
+      <li><a href="cochlee.html">Comment l'oreille sépare-t-elle les fréquences d'un son ?</a><span>Simulation</span></li>
+      <li><a href="jumeaux.html">Pourquoi le jumeau qui voyage vieillit-il moins vite ?</a><span>Simulation</span></li>
+      <li><a href="simultaneite.html">Pourquoi deux événements simultanés dans un train ne le sont pas pour le quai</a><span>Simulation</span></li>
+      <li><a href="laser.html">Comment un laser produit-il des photons tous identiques ?</a><span>Simulation</span></li>
+      <li><a href="doppler.html">Pourquoi une sirène change-t-elle de note quand elle passe ?</a><span>Simulation</span></li>
+      <li><a href="constantes.html">Comment mesure-t-on les constantes fondamentales ?</a><span>Simulation</span></li>
+      <li><a href="peser-un-atome.html">Comment connaît-on la masse d'un électron ?</a><span>Simulation</span></li>
+      <li><a href="etoiles-doubles.html">La lumière va-t-elle plus vite si sa source avance ?</a><span>Simulation</span></li>
+      <li><a href="aimant.html">Que se passe-t-il quand on coupe un aimant en deux ?</a><span>Simulation</span></li>
+      <li><a href="ricochets.html">L'homme qui ricochait</a><span>Récréation</span></li>
+      </ul>
+      <p class="tout"><a href="index.html">Tout le site</a> · <a href="podcast.html">Le podcast</a> · <a href="a-propos.html">À propos</a></p>
+    </nav>
+
+    <hr class="end-rule">
+    <nav class="post-nav"><a href="rubrique.html?c=simulations">Retour aux simulations</a></nav>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="site.js?v=c59cd997"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const INK="#1b1f24", MUT="#5d6672", LINE="#b9c1cb", BL="#2c72c7", ACC="#1f4f8f", RED="#c8372d", OR="#d9730d", AMB="#e3a21a", GR="#2f8a5f", VIO="#7a5fc0";
+function put(id,W,H,s){const e=$(id);e.setAttribute("viewBox",`0 0 ${W} ${H}`);e.innerHTML=s;}
+function tx(x,y,s,o){o=o||{};
+  return `<text x="${x}" y="${y}" font-size="${o.size||18}" fill="${o.fill||INK}" text-anchor="${o.anchor||"start"}" font-weight="${o.w||400}"${o.op?` opacity="${o.op}"`:""}>${s}</text>`;}
+function fr(x,d){return x.toFixed(d).replace(".",",");}
+function arrow(x1,y1,x2,y2,col,w){
+  const a=Math.atan2(y2-y1,x2-x1)*180/Math.PI;
+  return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${col}" stroke-width="${w||3}"/>`+
+         `<path d="M-10 -6L3 0L-10 6Z" fill="${col}" transform="translate(${x2} ${y2}) rotate(${a})"/>`;}
+function chip(x,y,w,h,txt,col,bg){
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${bg}" stroke="${col}"/>`+
+    tx(x+w/2,y+h/2+6,txt,{size:15,fill:col,anchor:"middle",w:600});}
+
+/* constantes physiques */
+const KB=1.380649e-23, QE=1.602176634e-19, KBE=KB/QE;   /* 86,17 µV/K */
+const T0=300, KT=KB*T0/QE;                              /* 25,85 meV  */
+
+/* =========================================================
+   Figure 1 : le diagramme des énergies à la jonction
+   ========================================================= */
+const N1={W:960,H:470,xa:70,xm1:250,xm2:710,xb:890,ytop:140,ybot:400,yEc:210,yEv:372,eVpx:400};
+let n1={sens:1,dEc:0.10};
+
+function drawN1(){
+  const o=N1, yMu=o.yEc+n1.dEc*o.eVpx, yC=o.yEc-2*KT*o.eVpx;
+  const dE=n1.dEc+2*KT, S=dE/T0, PI=S*T0;
+  /* sens = +1 : courant vers la droite, donc électrons vers la gauche,
+     qui entrent dans le semi-conducteur par la droite : jonction droite froide */
+  const xFroid = n1.sens>0 ? o.xm2 : o.xm1;
+  const xChaud = n1.sens>0 ? o.xm1 : o.xm2;
+  let s="";
+
+  /* axe des énergies */
+  s+=arrow(46,o.ybot,46,128,MUT,2);
+  s+=tx(38,118,"énergie de l'électron",{size:13,fill:MUT});
+
+  /* lignes de jonction */
+  [o.xm1,o.xm2].forEach(x=>{
+    s+=`<path d="M${x} 112V${o.ybot}" stroke="${LINE}" stroke-width="1" stroke-dasharray="4 4"/>`;});
+
+  /* boîtes des trois régions */
+  s+=`<rect x="${o.xa}" y="${o.ytop}" width="${o.xm1-o.xa}" height="${o.ybot-o.ytop}" fill="#fff" stroke="${LINE}"/>`;
+  s+=`<rect x="${o.xm2}" y="${o.ytop}" width="${o.xb-o.xm2}" height="${o.ybot-o.ytop}" fill="#fff" stroke="${LINE}"/>`;
+  s+=`<rect x="${o.xm1}" y="${o.ytop}" width="${o.xm2-o.xm1}" height="${o.ybot-o.ytop}" fill="#fff" stroke="${LINE}"/>`;
+
+  /* métaux : états occupés jusqu'à µ */
+  s+=`<rect x="${o.xa+1}" y="${yMu}" width="${o.xm1-o.xa-2}" height="${o.ybot-yMu-1}" fill="#dde6f2"/>`;
+  s+=`<rect x="${o.xm2+1}" y="${yMu}" width="${o.xb-o.xm2-2}" height="${o.ybot-yMu-1}" fill="#dde6f2"/>`;
+
+  /* semi-conducteur : bandes */
+  s+=`<rect x="${o.xm1+1}" y="${o.yEv}" width="${o.xm2-o.xm1-2}" height="${o.ybot-o.yEv-1}" fill="#e6e2d8"/>`;
+  s+=`<rect x="${o.xm1+1}" y="${o.ytop+1}" width="${o.xm2-o.xm1-2}" height="${o.yEc-o.ytop-1}" fill="#eef3f9"/>`;
+  s+=`<path d="M${o.xm1} ${o.yEc}H${o.xm2}" stroke="${ACC}" stroke-width="2"/>`;
+  s+=`<path d="M${o.xm1} ${o.yEv}H${o.xm2}" stroke="#9a9281" stroke-width="2"/>`;
+  s+=tx(350,o.yEc+21,"E<tspan dy='4' font-size='11'>c</tspan>",{size:15,fill:ACC,anchor:"middle",w:600});
+  s+=tx(480,o.ytop+28,"bande de conduction",{size:13,fill:MUT,anchor:"middle"});
+  s+=tx(480,o.yEv+22,"bande de valence, pleine",{size:13,fill:"#6f685a",anchor:"middle"});
+  if(o.yEv-yMu>34) s+=tx(480,(yMu+o.yEv)/2+5,"bande interdite",{size:13,fill:MUT,anchor:"middle"});
+
+  /* niveau de Fermi */
+  s+=`<path d="M${o.xa} ${yMu}H${o.xb}" stroke="${MUT}" stroke-width="1.5" stroke-dasharray="7 5"/>`;
+  s+=tx(o.xa+8,yMu-8,"niveau de Fermi µ",{size:13,fill:MUT});
+
+  /* porteurs */
+  for(let i=0;i<6;i++){ const x=300+i*74;
+    s+=`<circle cx="${x}" cy="${yC}" r="6" fill="${BL}"/>`; }
+  for(let i=0;i<5;i++){ const x=96+i*30;
+    s+=`<circle cx="${x}" cy="${yMu+16}" r="6" fill="${BL}" opacity="0.5"/>`; }
+  for(let i=0;i<5;i++){ const x=736+i*30;
+    s+=`<circle cx="${x}" cy="${yMu+16}" r="6" fill="${BL}" opacity="0.5"/>`; }
+
+  /* marches aux deux jonctions */
+  const xUp = xFroid===o.xm2 ? o.xm2-22 : o.xm1+22;
+  const xDn = xChaud===o.xm2 ? o.xm2-22 : o.xm1+22;
+  s+=arrow(xUp,yMu-4,xUp,yC+12,BL,3);
+  s+=arrow(xDn,yC+12,xDn,yMu-4,RED,3);
+  const yl=(yMu+yC)/2+6;
+  s+=tx(xUp+(xFroid===o.xm2?-14:14),yl,"+ ΔE",{size:15,fill:BL,anchor:xFroid===o.xm2?"end":"start",w:600});
+  s+=tx(xDn+(xChaud===o.xm2?-14:14),yl,"− ΔE",{size:15,fill:RED,anchor:xChaud===o.xm2?"end":"start",w:600});
+
+  /* étiquettes des régions */
+  s+=tx(160,420,"métal",{size:14,fill:MUT,anchor:"middle"});
+  s+=tx(480,420,"semi-conducteur de type n",{size:14,fill:MUT,anchor:"middle"});
+  s+=tx(800,420,"métal",{size:14,fill:MUT,anchor:"middle"});
+
+  /* pastilles froid / chaud */
+  s+=chip(xFroid-56,80,112,30,"FROID",BL,"#e8f0fa");
+  s+=chip(xChaud-56,80,112,30,"CHAUD",RED,"#fdecea");
+
+  /* sens du courant */
+  const xi1=n1.sens>0?430:830, xi2=n1.sens>0?830:430;
+  s+=arrow(xi1,450,xi2,450,MUT,2);
+  s+=tx(400,455,"courant",{size:14,fill:MUT,anchor:"end"});
+
+  put("f1",o.W,o.H,s);
+  $("f1L").innerHTML="<b>ΔE = "+fr(dE*1000,0)+" meV par électron, soit S = "+fr(S*1e6,0)+
+    " µV/K et Π = "+fr(PI,3)+" V.</b> La jonction "+(n1.sens>0?"de droite":"de gauche")+
+    " est celle par laquelle les électrons entrent dans le semi-conducteur : elle prend "+fr(dE*1000,0)+
+    " meV au réseau à chaque électron, donc elle refroidit. Un ampère y pompe "+fr(PI,3)+
+    " watt. La jonction opposée rend la même énergie et chauffe d'autant.";
+}
+$("senSeg").innerHTML=[["1","Courant vers la droite"],["-1","Courant vers la gauche"]]
+  .map((x,i)=>`<button data-s="${x[0]}"${i===0?' class="go"':''}>${x[1]}</button>`).join("");
+$("senSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  n1.sens=+b.dataset.s;
+  $("senSeg").querySelectorAll("button").forEach(x=>x.className="");
+  b.className="go"; drawN1();
+});
+$("dS").oninput=e=>{ n1.dEc=(+e.target.value)/100; drawN1(); };
+
+/* =========================================================
+   Figure 2 : la paire n et p entre deux plaques
+   ========================================================= */
+const N2={W:960,H:440};
+let n2={sens:1};
+
+function drawN2(){
+  const froidHaut = n2.sens>0;
+  const yPlH=96, yPlB=336, hPl=22, hCu=16;
+  const xg=330, xd=560, wj=70;           /* barreaux */
+  let s="";
+
+  /* plaques de céramique */
+  s+=`<rect x="250" y="${yPlH}" width="460" height="${hPl}" fill="#f0eee7" stroke="${LINE}"/>`;
+  s+=`<rect x="250" y="${yPlB}" width="460" height="${hPl}" fill="#f0eee7" stroke="${LINE}"/>`;
+  s+=tx(752,yPlH+15,"céramique",{size:13,fill:MUT});
+  s+=tx(752,yPlB+15,"céramique",{size:13,fill:MUT});
+
+  /* cuivre : barrette du haut, deux barrettes du bas */
+  s+=`<rect x="300" y="${yPlH+hPl}" width="360" height="${hCu}" fill="#e8dcc6" stroke="#bfa06a"/>`;
+  s+=`<rect x="300" y="${yPlB-hCu}" width="130" height="${hCu}" fill="#e8dcc6" stroke="#bfa06a"/>`;
+  s+=`<rect x="530" y="${yPlB-hCu}" width="130" height="${hCu}" fill="#e8dcc6" stroke="#bfa06a"/>`;
+  s+=tx(752,yPlH+hPl+13,"cuivre",{size:13,fill:"#8a7340"});
+
+  /* barreaux */
+  const yb1=yPlH+hPl+hCu, yb2=yPlB-hCu;
+  s+=`<rect x="${xg}" y="${yb1}" width="${wj}" height="${yb2-yb1}" fill="#e8f0fa" stroke="${BL}" stroke-width="2"/>`;
+  s+=`<rect x="${xd}" y="${yb1}" width="${wj}" height="${yb2-yb1}" fill="#fdecea" stroke="${RED}" stroke-width="2"/>`;
+  s+=`<text x="${xg+wj/2}" y="${yb1+46}" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="30" fill="${BL}" text-anchor="middle">n</text>`;
+  s+=`<text x="${xd+wj/2}" y="${yb1+46}" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="30" fill="${RED}" text-anchor="middle">p</text>`;
+
+  /* porteurs : toujours vers le bas quand la face froide est en haut */
+  const ya=froidHaut?yb1+78:yb2-24, yz=froidHaut?yb2-24:yb1+78;
+  s+=arrow(xg+wj/2,ya,xg+wj/2,yz,BL,3);
+  s+=arrow(xd+wj/2,ya,xd+wj/2,yz,RED,3);
+  s+=tx(xg-14,(ya+yz)/2-6,"électrons",{size:14,fill:BL,anchor:"end",w:500});
+  s+=tx(xd+wj+14,(ya+yz)/2-6,"trous",{size:14,fill:RED,anchor:"start",w:500});
+  s+=tx(xg-14,(ya+yz)/2+16,"chaleur",{size:14,fill:AMB,anchor:"end",w:500});
+  s+=tx(xd+wj+14,(ya+yz)/2+16,"chaleur",{size:14,fill:AMB,anchor:"start",w:500});
+
+  /* sens du courant : barrette du haut puis fil du bas */
+  const xh1=froidHaut?xg+wj+16:xd-16, xh2=froidHaut?xd-16:xg+wj+16;
+  s+=arrow(xh1,yPlH+hPl+8,xh2,yPlH+hPl+8,MUT,2);
+  s+=tx((xg+wj+xd)/2,yPlH+hPl+40,"courant",{size:14,fill:MUT,anchor:"middle"});
+
+  /* circuit extérieur */
+  const yw=yPlB-hCu/2;
+  s+=`<path d="M300 ${yw}H228V404H436M516 404H736V${yw}H660" fill="none" stroke="${MUT}" stroke-width="2"/>`;
+  s+=`<path d="M448 390v28M462 396v16M482 390v28M496 396v16" stroke="${MUT}" stroke-width="2"/>`;
+  const xf1=froidHaut?400:300, xf2=froidHaut?300:400;
+  s+=arrow(xf1,404,xf2,404,MUT,2);
+  s+=tx(752,409,"source de courant",{size:13,fill:MUT});
+
+  /* pastilles et flux de chaleur */
+  s+=chip(70,yPlH,118,30,froidHaut?"FROID":"CHAUD",froidHaut?BL:RED,froidHaut?"#e8f0fa":"#fdecea");
+  s+=chip(70,yPlB,118,30,froidHaut?"CHAUD":"FROID",froidHaut?RED:BL,froidHaut?"#fdecea":"#e8f0fa");
+  const cH=froidHaut?BL:RED, cB=froidHaut?RED:BL;
+  s+=arrow(380,56,380,yPlH-8,cH,3);
+  s+=arrow(580,56,580,yPlH-8,cH,3);
+  s+=arrow(272,yPlB+hPl+6,272,yPlB+hPl+34,cB,3);
+  s+=arrow(688,yPlB+hPl+6,688,yPlB+hPl+34,cB,3);
+  s+=tx(752,74,froidHaut?"chaleur prise à la face froide":"chaleur rendue à cette face",{size:13,fill:cH});
+  s+=tx(752,yPlB+hPl+30,froidHaut?"chaleur rendue à cette face":"chaleur prise à la face froide",{size:13,fill:cB});
+
+  put("f2",N2.W,N2.H,s);
+  $("f2L").innerHTML="<b>Face froide "+(froidHaut?"en haut":"en bas")+
+    ".</b> Dans le barreau n, les électrons se déplacent vers "+(froidHaut?"le bas":"le haut")+
+    ", à l'inverse du courant qui le traverse. Dans le barreau p, les trous se déplacent dans le même sens qu'eux, et donc dans le sens du courant. "+
+    "Les deux emportent la chaleur du même côté, et la paire pompe 0,45 watt par ampère à 300 K. "+
+    "Inverser la source échange les deux faces.";
+}
+$("cSeg").innerHTML=[["1","Courant dans un sens"],["-1","Courant dans l'autre"]]
+  .map((x,i)=>`<button data-s="${x[0]}"${i===0?' class="go"':''}>${x[1]}</button>`).join("");
+$("cSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  n2.sens=+b.dataset.s;
+  $("cSeg").querySelectorAll("button").forEach(x=>x.className="");
+  b.className="go"; drawN2();
+});
+
+/* =========================================================
+   Figure 3 : le bilan de la face froide
+   ========================================================= */
+const N3={W:960,H:500,x0:112,x1:620,y0:120,y1:420,IM:10,qlo:-0.18,qhi:0.62,xp:676};
+/* paire de Bi2Te3 : L = 1,6 mm, section 1,4 mm de côté */
+const SC=450e-6, RHO=1e-5, KAP=1.45, LJ=1.6e-3, AJ=1.4e-3*1.4e-3;
+const RR=2*RHO*LJ/AJ, KK=2*KAP*AJ/LJ, TH=300, NPAIR=127;
+const ZZ=SC*SC/(RR*KK);
+let n3={I:4.5,dT:20};
+
+const Qc=(I,dT)=>SC*I*(TH-dT)-0.5*RR*I*I-KK*dT;
+const Pe=(I,dT)=>SC*dT*I+RR*I*I;
+
+function drawN3(){
+  const o=N3, X=I=>o.x0+I/o.IM*(o.x1-o.x0), Y=q=>o.y1-(q-o.qlo)/(o.qhi-o.qlo)*(o.y1-o.y0);
+  const dT=n3.dT, I=n3.I, Tc=TH-dT;
+  const q=Qc(I,dT), p=Pe(I,dT), Iopt=SC*Tc/RR;
+  let s="";
+
+  /* zone négative */
+  s+=`<rect x="${o.x0}" y="${Y(0).toFixed(1)}" width="${o.x1-o.x0}" height="${(o.y1-Y(0)).toFixed(1)}" fill="#fdecea" opacity="0.5"/>`;
+
+  /* grille */
+  for(let k=0;k<=o.IM;k++){ const x=X(k);
+    s+=`<path d="M${x.toFixed(1)} ${o.y0}V${o.y1}" stroke="${LINE}" stroke-width="${k%2?0.5:1}" opacity="${k%2?0.5:0.8}"/>`;
+    if(k%2===0) s+=tx(x,o.y1+22,String(k),{size:13,fill:MUT,anchor:"middle"}); }
+  for(let v=-0.1;v<=0.605;v+=0.1){ const y=Y(v);
+    s+=`<path d="M${o.x0} ${y.toFixed(1)}H${o.x1}" stroke="${LINE}" stroke-width="${Math.abs(v)<1e-9?1.5:0.5}" opacity="${Math.abs(v)<1e-9?1:0.5}"/>`;
+    s+=tx(o.x0-10,y+5,fr(v,1),{size:13,fill:MUT,anchor:"end"}); }
+  s+=tx((o.x0+o.x1)/2,o.y1+46,"courant dans la paire (A)",{size:14,fill:MUT,anchor:"middle"});
+  s+=tx(o.x0-54,o.y0-16,"bilan de la face froide (W)",{size:14,fill:MUT});
+
+  /* familles de courbes */
+  const courbe=d=>{ let dd="", ouvert=false;
+    for(let k=0;k<=160;k++){ const i=k/160*o.IM, y=Y(Qc(i,d));
+      if(y<o.y0||y>o.y1){ ouvert=false; continue; }
+      dd+=(ouvert?"L":"M")+X(i).toFixed(1)+" "+y.toFixed(1); ouvert=true; }
+    return dd; };
+  [0,20,40,60,80].forEach(d=>{ if(Math.abs(d-dT)<0.5) return;
+    s+=`<path d="${courbe(d)}" fill="none" stroke="${LINE}" stroke-width="1.5"/>`; });
+  s+=`<path d="${courbe(dT)}" fill="none" stroke="${BL}" stroke-width="3"/>`;
+
+  /* repère du courant optimal */
+  if(Iopt<=o.IM){ const yo=Y(Qc(Iopt,dT));
+    s+=`<path d="M${X(Iopt).toFixed(1)} ${yo.toFixed(1)}V${o.y1}" stroke="${ACC}" stroke-width="1" stroke-dasharray="4 4"/>`;
+    s+=`<circle cx="${X(Iopt).toFixed(1)}" cy="${yo.toFixed(1)}" r="5" fill="${ACC}"/>`;
+    s+=tx(X(Iopt)-10,yo-14,"I<tspan dy='4' font-size='11'>opt</tspan> = "+fr(Iopt,1)+" A",{size:14,fill:ACC,anchor:"end",w:600}); }
+
+  /* curseur */
+  s+=`<path d="M${X(I).toFixed(1)} ${o.y0}V${o.y1}" stroke="${OR}" stroke-width="1.5"/>`;
+  const yq=Math.max(o.y0,Math.min(o.y1,Y(q)));
+  s+=`<circle cx="${X(I).toFixed(1)}" cy="${yq.toFixed(1)}" r="6" fill="${OR}"/>`;
+
+  /* étiquettes des courbes pâles */
+  [0,20,40,60,80].forEach(d=>{ const yv=Y(Qc(o.IM*0.99,d)), sel=Math.abs(d-dT)<0.5;
+    if(yv>o.y0+10&&yv<o.y1-10) s+=tx(o.x1-6,yv-9,"ΔT = "+d+" K",{size:12,fill:sel?BL:MUT,anchor:"end",w:sel?600:400}); });
+
+  /* panneau de droite */
+  s+=`<path d="M${o.xp-18} ${o.y0-34}V${o.y1+10}" stroke="${LINE}" stroke-width="1"/>`;
+  s+=tx(o.xp,o.y0-16,"À "+fr(I,1)+" A et ΔT = "+dT+" K",{size:15,w:600});
+  const termes=[["chaleur pompée",SC*I*Tc,GR],["effet Joule, moitié",-0.5*RR*I*I,OR],["conduction de retour",-KK*dT,AMB]];
+  const ech=230/1.45;
+  termes.forEach((t,i)=>{ const y=o.y0+16+i*54;
+    s+=tx(o.xp,y,t[0]+"   "+(t[1]>=0?"+":"−")+fr(Math.abs(t[1]),3)+" W",{size:13,fill:MUT});
+    s+=`<rect x="${o.xp}" y="${y+8}" width="${Math.max(2,Math.abs(t[1])*ech).toFixed(1)}" height="14" rx="3" fill="${t[2]}" opacity="0.9"/>`; });
+  const ynet=o.y0+16+3*54;
+  s+=`<path d="M${o.xp} ${ynet-14}H${o.xp+236}" stroke="${LINE}" stroke-width="1"/>`;
+  s+=tx(o.xp,ynet+8,"bilan net   "+(q>=0?"+":"−")+fr(Math.abs(q),3)+" W",{size:14,w:600,fill:q>=0?ACC:RED});
+  s+=`<rect x="${o.xp}" y="${ynet+16}" width="${Math.max(2,Math.abs(q)*ech).toFixed(1)}" height="14" rx="3" fill="${q>=0?ACC:RED}"/>`;
+  s+=tx(o.xp,ynet+58,"127 paires : "+fr(q*NPAIR,1)+" W",{size:13,fill:MUT});
+  s+=tx(o.xp,ynet+80,"puissance fournie : "+fr(p*NPAIR,1)+" W",{size:13,fill:MUT});
+  s+=tx(o.xp,ynet+102,q>0&&dT>0?("COP = "+fr(q/p,2)+" (Carnot "+fr(Tc/dT,1)+")"):"COP sans objet ici",{size:13,fill:MUT});
+
+  put("f3",o.W,o.H,s);
+  const Iv=fr(I,1);
+  $("f3L").innerHTML="<b>"+Iv+" A, ΔT = "+dT+" K : la paire "+(q>0?("pompe "+fr(q,3)+" W"):("réchauffe la face froide de "+fr(-q,3)+" W"))+
+    ".</b> "+(q<=0
+      ? "À ce courant, l'effet Joule et la conduction de retour dépassent la chaleur pompée. Diminuez le courant ou l'écart de température."
+      : I<Iopt*0.5
+        ? "Loin du maximum, la chaleur pompée domine largement les pertes : le refroidissement est faible mais son rendement est le meilleur."
+        : I<Iopt*1.15
+          ? "On est près du maximum de froid, à "+fr(Iopt,1)+" A. Au-delà, l'effet Joule croît plus vite que la chaleur pompée."
+          : "Passé le maximum, augmenter encore le courant réchauffe plus que ça ne refroidit, parce que l'effet Joule varie comme le carré du courant.");
+}
+$("iS").oninput=e=>{ n3.I=(+e.target.value)/10; drawN3(); };
+$("dtS").oninput=e=>{ n3.dT=+e.target.value; drawN3(); };
+
+/* ---------------- démarrage ---------------- */
+drawN1(); drawN2(); drawN3();
+</script>
+</body>
+</html>
